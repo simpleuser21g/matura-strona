@@ -132,6 +132,10 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 }
 let scrollQueued = false;
 function updateSticky() {
+  if (!$('#oferta') || !$('.footer') || !$('#mobile-buy')) {
+  scrollQueued = false;
+  return;
+}
   const offer = $('#oferta').getBoundingClientRect();
   const footer = $('.footer').getBoundingClientRect();
   $('#mobile-buy').classList.toggle('visible', window.scrollY > 650 && !(offer.top < innerHeight && offer.bottom > 0) && footer.top > innerHeight);
