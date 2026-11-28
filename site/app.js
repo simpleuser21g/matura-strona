@@ -105,7 +105,7 @@ try {
     $('#contact').replaceChildren('Kontakt: ', link);
   }
   if (enabled) {
-    $('#demo-bar').hidden = true;
+    if ($('#demo-bar')) $('#demo-bar').hidden = true;
     $('#footer-demo').hidden = true;
     $('#purchase-note').textContent = 'Przejdziesz do zewnętrznej strony płatności.';
     $('#delivery').textContent = config.deliveryDescription;
