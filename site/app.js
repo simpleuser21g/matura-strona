@@ -60,9 +60,9 @@ function changePage(delta) {
   pageIndex = Math.max(0, Math.min(pages.length - 1, pageIndex + delta));
   updatePage();
 }
-$('#previous-page').addEventListener('click', () => changePage(-1));
-$('#next-page').addEventListener('click', () => changePage(1));
-$('#preview-dialog').addEventListener('keydown', e => {
+$('#previous-page')?.addEventListener('click', () => changePage(-1));
+$('#next-page')?.addEventListener('click', () => changePage(1));
+$('#preview-dialog')?.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { e.preventDefault(); changePage(1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); changePage(-1); }
 });
