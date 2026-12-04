@@ -85,18 +85,18 @@ function checkoutWithTracking() {
   return target.href;
 }
 buyLinks.forEach(link => {
-  link.removeAttribute('href');
+  // Keep the verified checkout link available if configuration cannot load.
   link.setAttribute('role', 'link');
   link.setAttribute('tabindex', '0');
-  link.setAttribute('aria-disabled', 'true');
+
   link.addEventListener('click', e => {
-    if (!enabled) {
+    if (config.salesEnabled === false) {
       e.preventDefault();
       information('Sprzedaż chwilowo niedostępna', demoText);
     }
   });
   link.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !enabled) { e.preventDefault(); link.click(); }
+    if (e.key === 'Enter' && config.salesEnabled === false) { e.preventDefault(); link.click(); }
   });
 });
 const legal = {
