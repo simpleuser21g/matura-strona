@@ -43,7 +43,7 @@ const pages = [
 let pageIndex = 0;
 function updatePage() {
   const page = pages[pageIndex];
-  $('#preview-image').src = `assets/page-${page.number}.webp`;
+  $('#preview-image').src = new URL(`assets/page-${page.number}.webp`, import.meta.url).href;
   $('#preview-image').alt = `Strona ${page.number} e-booka: ${page.title}`;
   $('#preview-title').textContent = page.title;
   $('#preview-position').textContent = `Podgląd ${pageIndex + 1} z ${pages.length} · strona ${page.number}`;
@@ -110,7 +110,7 @@ $$('[data-legal]').forEach(button => button.addEventListener('click', () => {
   else information(title, 'Dokument do uzupełnienia przez sprzedawcę przed uruchomieniem sprzedaży. To miejsce na rzeczywiste warunki i informacje — obecnie nie można złożyć zamówienia.');
 }));
 try {
-  const response = await fetch('./sales-config.json', { cache: 'no-store' });
+  const response = await fetch(new URL('./sales-config.json', import.meta.url), { cache: 'no-store' });
   if (!response.ok) throw new Error('Konfiguracja niedostępna');
   config = await response.json();
   enabled = config.salesEnabled === true && salesIssues(config).length === 0;
