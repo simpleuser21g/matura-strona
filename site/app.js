@@ -74,10 +74,31 @@ function information(title, text) {
 let config = {};
 let enabled = false;
 const demoText = 'To wersja demonstracyjna strony. Cena i bezpieczny koszyk zostaną udostępnione przed rozpoczęciem sprzedaży. Nie pobrano płatności ani nie złożono zamówienia.';
-$$('[data-buy]').forEach(button => button.addEventListener('click', () => {
-  if (enabled) window.location.assign(config.checkoutUrl);
-  else information('Sprzedaż jeszcze nie ruszyła', demoText);
-}));
+const buyLinks = $('a[href="https://www.naffy.io/jerry-kvq9v/matura-z-matematyki-019"], a[data-buy]');
+const trackingKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
+function checkoutWithTracking() {
+  const target = new URL(config.checkoutUrl);
+  const incoming = new URLSearchParams(window.location.search);
+  for (const key of trackingKeys) {
+    if (incoming.has(key)) target.searchParams.set(key, incoming.get(key));
+  }
+  return target.href;
+}
+buyLinks.forEach(link => {
+  link.removeAttribute('href');
+  link.setAttribute('role', 'link');
+  link.setAttribute('tabindex', '0');
+  link.setAttribute('aria-disabled', 'true');
+  link.addEventListener('click', e => {
+    if (!enabled) {
+      e.preventDefault();
+      information('Sprzedaż chwilowo niedostępna', demoText);
+    }
+  });
+  link.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !enabled) { e.preventDefault(); link.click(); }
+  });
+});
 const legal = {
   terms: ['Regulamin sprzedaży', 'termsUrl'],
   privacy: ['Polityka prywatności', 'privacyUrl'],
@@ -105,6 +126,10 @@ try {
     $('#contact').replaceChildren('Kontakt: ', link);
   }
   if (enabled) {
+    buyLinks.forEach(link => {
+      link.href = checkoutWithTracking();
+      link.removeAttribute('aria-disabled');
+    });
     if ($('#demo-bar')) $('#demo-bar').hidden = true;
     $('#footer-demo').hidden = true;
     $('#purchase-note').textContent = 'Przejdziesz do zewnętrznej strony płatności.';
