@@ -74,7 +74,7 @@ function information(title, text) {
 let config = {};
 let enabled = false;
 const demoText = 'To wersja demonstracyjna strony. Cena i bezpieczny koszyk zostaną udostępnione przed rozpoczęciem sprzedaży. Nie pobrano płatności ani nie złożono zamówienia.';
-const buyLinks = $('a[href="https://www.naffy.io/jerry-kvq9v/matura-z-matematyki-019"], a[data-buy]');
+const buyLinks = [...document.querySelectorAll('a[href="https://www.naffy.io/jerry-kvq9v/matura-z-matematyki-019"], a[data-buy]')];
 const trackingKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
 function checkoutWithTracking() {
   const target = new URL(config.checkoutUrl);
